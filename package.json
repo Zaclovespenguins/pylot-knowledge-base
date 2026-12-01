@@ -1,0 +1,47 @@
+{
+  "name": "@pylot/knowledge-base",
+  "version": "0.1.0",
+  "description": "Markdown knowledge base, memory-editor and triage pipelines for Mastra agents.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "prebuild": "node scripts/gen-prompts.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "pretypecheck": "node scripts/gen-prompts.mjs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/gen-prompts.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@googleapis/gmail": "^22.1.0",
+    "@libsql/client": "^0.18.0",
+    "google-auth-library": "^11.3.4",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@mastra/core": "^1.85.0",
+    "@mastra/mcp": "^2.10.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@mastra/core": "1.85.0",
+    "@mastra/mcp": "2.10.0",
+    "@types/node": "^22.13.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1",
+    "zod": "^4.4.3"
+  }
+}

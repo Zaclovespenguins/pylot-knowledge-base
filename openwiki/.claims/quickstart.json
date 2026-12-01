@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:300c75985168de97f5aa58b56880107365c9ff6b3e12b6b88730b57554f1713e",
+  "claims": [
+    {
+      "id": "claim_e14ac2d91b794079a5cb20260cf202ec",
+      "statement": "The package requires Node 22.13 or newer and its typecheck, test and build scripts all regenerate the inlined prompt templates first via pre-hooks.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L16-L27",
+          "version": "repo-lines-v1:sha256:d0fd668d6e126aa6b377332be8c895b78b92da1cbf255c5b3c2a4cab77b8ea78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNjAxNTU0MTIyZWZlODU1ZDU2ZTEwY2M5YmFmMjAzMWNhM2Y0YWIxMWNkYmEyMmYxZWJjNWQzOWE3NTU4MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4Y2UxMzE3MGQxMmQ2ZWNiZDZmMDRkMTQ1NDIwZmYyZDkyNTBlNzgwNWYxM2FmNjE5NmY3MWYxODM1NzU1N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMWEzNzM0OTk0ZTA4ZjI3ODBiMTdkMDYwOTI5Mjc4ZDhiN2MyOTFkNGRmZGYzYmY5ZTFhNjZhMjZmYzc5NzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42fac6e7c14a43e599a179330b41ca85",
+      "statement": "createKnowledgeBase assembles the whole module and nothing touches disk or the database until start() is called.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:6e5e93861db5b94c69b3abcea22acbf47c7c99e6a26dc2c2203edecd2c54f922:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFkOTQ4Mzk5Y2M4YTEzNDIyNmI4ZjRjOTRkOGY3NzlhNWI2MzJmMmI5ZDgxOTcxYjYxMzg4OTViZjI4MDRkNiJ9"
+        },
+        {
+          "resource": "repo://src/index.ts#L138-L144",
+          "version": "repo-lines-v1:sha256:9d2e994421fce793130fe226c2c862c0077227f0eb2023ffb1a12414614d0398:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMzZWI1Y2Q1ZDNhOTRmNmZkMjM3OGJhMGRmYzYyNzc0YzViMGY2ZmRmNDQ2YzY3N2RiMjBhODIxODU1MjJiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA4MWQ0MmFiNTdiNzMwNjk2YzQxZjY0NTk1MjAyN2E0YTY2MjIxZGNjMjgzZmVjZmU5ZmE1NDJlNzJkNDQzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjI1OTBlODAyODBhMmVmZjc1NDU3YjdlNjUwODhmOWFjNDMwMjMxZDZhNWIyZjI0ZjQwZWMwNDgxZjRmZjk2NSJ9"
+        },
+        {
+          "resource": "repo://src/index.ts#L210-L218",
+          "version": "repo-lines-v1:sha256:a0a9eca698b5b0984ac55e48157d3340b3e4e388c2ff69fb841e33a7e9cb812b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNiYWRkYThiZGVlMjFiM2E1NGI5NzBjN2VmNDI5ZGQwMWNkNjg5Y2Q4OTNkODQwNzVlNzM4MjViZjM5YjQwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ1NzM1ZDI2YjU4MDIyYmJiMDQzYTI3ZDg4YzViOWU2NTBhY2QzMzQ0NGE0NzA2M2Y5MDZhNjQ2MzI4MmQzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg0YjAxNGYwZGE1MzE2ZjhmNDAwYzAxNmMxNmE5Nzg2NmMyNWI5MzkyMjMxNTNmNjMzZjAyZDMyZGVhNjg5MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T22:06:41.091Z"
+  }
+}

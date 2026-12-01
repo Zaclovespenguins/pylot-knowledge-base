@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:febb24c7e09208ccefff62de21b9945c56246ce7774c230cf7270e2b91458674",
+  "claims": [
+    {
+      "id": "claim_1bb07a7905384fb288acabab5937c4ea",
+      "statement": "scriptedModel returns steps[N] for model call N for both generate and stream, throws a readable error when scripted steps run out, and records every call's options so tests can assert on prompts.",
+      "evidence": [
+        {
+          "resource": "repo://src/__tests__/helpers/scripted-model.ts#L41-L81",
+          "version": "repo-lines-v1:sha256:e8e936212ab8bf153c0a8a9e0094cbe33300b841318550ff498dd752e64331bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYTAwMGU2OTIzNzM4ZjI0M2VmNzkxYTcyM2EwZmM1ZWE3MWExZmIxODQ1M2UxNDQ5ODZiYzJkOTkxN2QxZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhYWRmZGQxMjhjNDNhYmMyYTU5Zjg2ZjA5MjVmNDA4ZjhhOGE3NzQxMjA0MjA5ZGMyMDY2ODQ0MmUzYzhkZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9856882083b342c489c58f359fcb11ed",
+      "statement": "Agent generation does not reject on tool failure: thrown errors and unknown tools surface as error-text/error-json tool results and validation failures as json with error true, so toolFailures reads them from steps content.",
+      "evidence": [
+        {
+          "resource": "repo://src/__tests__/helpers/scripted-model.ts#L168-L184",
+          "version": "repo-lines-v1:sha256:d0a82bd3c16ee00dd23c51fd60634148b66c0664c51dbc9fec3d4784c631d0ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZjk0Yzk1NmEwOWIyODYwODQ5YzhhYmQ2ZTY5OGFkYjc5ZDg0MGEzNDE1NjkwYTMyZmM2NzM1OWIzYmQ0ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b001cdf3396b4ee1a2b67c12352b8c0e",
+      "statement": "removeTempDir refuses to delete any path outside the OS temp directory.",
+      "evidence": [
+        {
+          "resource": "repo://src/__tests__/helpers/temp.ts#L10-L19",
+          "version": "repo-lines-v1:sha256:55b1037567244e1db6493849f917071dbc450cb293efeff16a44fe0ca1adfc11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyM2Y1YzdlOWU1ZGMwNjllOTJmNjliNmJlZTNiYzI2ZDM0MWQ3MDkzMGIwMGZkOTgwMTY2MDM4MjM3OGU2OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNjZjNTJmOTVmNzY4NzgyMjE3YmY3ZGZmMGRiNTY0ZmM0ZjNkNDA2YmFkODYxODA4ZWZiMDg3NGNjYTc2OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b858ec82eee4947b7d0ab81bf89ad05",
+      "statement": "Vitest runs src/**/*.test.ts in a node environment with a 15 second timeout, and npm test regenerates the inlined prompt templates first via the pretest hook.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L19-L26",
+          "version": "repo-lines-v1:sha256:366d16d2b552ca0015551138dff570ac07981068abb3914ad4e05897b60c6407:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA0ZmIyZjVhNDYyNTc3NDIyZGYxYjA5MWFjMTUwODcxNWQ3MjM3ZGRhOGEwNThiZmViZGRiNDVjNjIxYzVlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI3MDExMjg3MzUwM2EwNzQ4ZTVlZjQwZWI5ZmVlNTJhNmM2ZGI1N2E3MzMxMjVmNDk0OGQxOGY0Y2MxN2I2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkzMDAyYjllNDMwZDE5NTAyM2FhMDVjMjM5YjJiYWYxZTliMjdkNGI1ZGZhMzFjNTg0MDI5ZWNmYzc5ZWFhNCJ9"
+        },
+        {
+          "resource": "repo://vitest.config.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:46bec7fd7c9b582521cd342abae87edf1185a07a37b9b6cdeeff385e68da98a0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRhMTkyMTFjM2EwM2I5ODc5NDdmMjRiNjliZGNjNDY5ZjQ3OTQ4MjlhNWY1YTRhMTg4ZWEyZTE4MTY1NGI5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T21:56:55.678Z"
+  }
+}

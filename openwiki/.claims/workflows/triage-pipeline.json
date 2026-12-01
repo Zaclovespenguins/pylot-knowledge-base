@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4ac6f9596234d7ff7c260e1b404d5a5645b5c5ddedb680bba269b7452c4d5e26",
+  "claims": [
+    {
+      "id": "claim_e6777883999b4106aa66c8afa91d7c2c",
+      "statement": "Triage items are deduplicated by a unique dedupe_key of kind plus lowercased trimmed title; upsert unions source row ids and fills detail and due_at only when empty, never overwriting existing values.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-store.ts#L117-L119",
+          "version": "repo-lines-v1:sha256:cc43c3fb77c4e3ef480c275cc0207de4a16917c7edbd0e074e182a8e121845ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk4OWExODdjN2QxODhmZDA2YThiYWRjZmZkZDQ1MDQxZjY4ZjU2NTdmNDM4OWJmY2JjNGJiYTJkODQ3YjgwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM3ZTE4ZjdjMjM2ZjAzNTA1N2E0M2Y1M2Y4YjZhNTQ3NzU5YTMwYjg1MzJmMjU0NzQwNzdlNTMyNmQ0MzgyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBiY2E5NTUxMGM2MDBjODIyYWRmODYzY2UzYzE1YzRjYzk5ZTkxNDVlODVmZDQyMjYyYzBkNDJmYmFkMzJkYSJ9"
+        },
+        {
+          "resource": "repo://src/triage-store.ts#L229-L266",
+          "version": "repo-lines-v1:sha256:b5f93412e50e48d600a7cb3d87178e0ffa9503483fbfcd181819b3985b5edb8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MjBlMzdiZjY5MWZlNGQwMWMzYjZmMzBmODU2MDc4Y2ZlNWE5OTEzZDdjYmIzYzM2YWQ0MTFhMTMwYjgwM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMGExNmJlMTJkMWRmYjFhMzRiNDkzMzIwZmVlYzUzNTY2NDljMWE3OWIyNjk1ODJjMjAwYmZiMDhmOTI1MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NWM3MjIxODE2NTUyOGRjMDNkNjU5ZDliM2NiN2E5YmYyNWQ4OWZiZDdhOWJkZDlmYzZlYjA4ZWFiMGEwMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNDBlYzllMWZkNmEyMjJmNTE1MzBmYjM4NDRmYTFlYmZiOGI1NWJkYjBkMDIyZTQxNWRmZWRiMWY3YTQ3NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fa9c14d8f384b2e8c161318f7a47359",
+      "statement": "A triage batch is marked triaged only on a clean stop finish; failed runs bump triage_attempts, and rows whose attempts exceed 3 are marked triaged anyway so they cannot block the queue.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-pipeline.ts",
+          "version": "repo-file-v1:sha256:4654f4ba8da9f51c95155580b514dcd4edeea4ba86e3082fbb036c835f1a3e57"
+        }
+      ]
+    },
+    {
+      "id": "claim_f61ceb3ab38b46b5be90db3e4d98f032",
+      "statement": "Giving up on a row ingests a conversation notice so the user sees it in recall, and that notice is immediately marked triaged to avoid being triaged again.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-pipeline.ts#L208-L234",
+          "version": "repo-lines-v1:sha256:c0d84281d4b2d0387d9adf32f721700c2205b3ff6a77cef11f052603397e7356:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MzM5MWM2ODQ1YTA5OGFlYzNhMTcwMzFhZjc2OTgyMmY5MDAxOTE5YmQwNjk3ZjRlZWEzNTM4MWYyMzA0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMjA5MjFlMDQ3MTMzNmEwZGNmMzVkZGUyM2I5ZGM5ZGI5MjE1MjhmZjRmM2U2M2JlNjMwM2JjOGQ3MGMwNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MjdmNWRiMjFmMTM1MTQ2ZWMxNDE0MDRhMDIxZGNlNGJmYmEzMjAyZGJlYWRmOWNlZjI1ODllYWE3MmI1ZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8e4a89780f64d29b1f76e8b73b08f8e",
+      "statement": "The triage agent has only create_triage_item and edit_item, which refuse an unparseable due date and a call with no editable fields, and return ok:false instead of throwing.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-tools.ts#L38-L193",
+          "version": "repo-lines-v1:sha256:50e30261c5d7e8e45cb899e6d36e5599421f8e274a314fec930f554e74deae7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwOGFiNTg1Yjc0NzIwZGUwOWRmNmFhNzRhY2I5Y2NjYjBiNjViNDljYzVhNDEwZmFkZGNjMGMxMjAwZDUyMmQ1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlMTRlMzJhMGRjM2NkMDU5MmFjMmY4OGExOTFmNzdkZDU0OGY0NDIyNmNiYTE1NGJlMTA0N2Q3NjQxZTdkOWFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMmRjZjUxOWNmODk1NmU1NzVkNjQ4NjI0ZGRhZjFlNTNlNDliODE3MDY1M2UxMWZiY2ZlOTM3ZmIyODliOWVmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1a68398d5784d479c9d6f2ce6cf1f39",
+      "statement": "The triage workflow is scheduled with trigger schedule input and autoRestartActiveRuns disabled so crash recovery never re-drives triage.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-workflow.ts",
+          "version": "repo-file-v1:sha256:4b15acfca4e9a83f60b2bb888fe8236b9366ad4ac7e7fa73aa756319a674b663"
+        }
+      ]
+    },
+    {
+      "id": "claim_83c2445a67584cbe979b76a0dae66b3d",
+      "statement": "The main agent's todo tools list every item they are asked for with no filtering or omissions count, and create_todo upserts through the same store so chat todos dedupe against triaged items.",
+      "evidence": [
+        {
+          "resource": "repo://src/todo-tools.ts#L39-L204",
+          "version": "repo-lines-v1:sha256:63e24eec6f77ae790986bf89314fab1ef1c8c51eb342f666b7a71f8324bca326:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwODE5Y2U0N2M2ZTU5ZDVhYTBiMmE2ZjdhMzM2Mjc1NWU1YjNiMzY3YWFiMjA5MjM4YjU0MjBkNTVlMmQzMWI5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2Mzg2YTdmNzIzOGY1MzY4ZWU1N2M0NzY2MGJmMzZhNmMyY2NiYzQ1MTAwMDZmMTVkMzE4NWZjZTc2OGZjNDUwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MiwiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwMTIyYmFjZmFkMWMzMzhlZmVhY2ZjMWQ5ZDQ3YTJlZDRjNzVkZjg5NzA4NThhNTA1MGVmYzdmY2Q5MzJlYmE5In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T22:06:41.091Z"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules
+dist
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+memory/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0bf3909015916f8faf42b91cae4e42c6b9f40121632ba4229e1d3544b09af636",
+  "claims": [
+    {
+      "id": "claim_9462eb9805b043ca8522a62843a98cda",
+      "statement": "Search is deterministic keyword scoring with non-stacking tiers: exact title/alias/email 100, title 60, alias 50, tag 30, body 10 plus 2 per extra matched token, ties broken by most recent update then path.",
+      "evidence": [
+        {
+          "resource": "repo://src/recall.ts#L115-L145",
+          "version": "repo-lines-v1:sha256:5ddd3d66b877514766a86533d6978b84c752761163abb8d6c235c819fc200167:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlODRiNDhjMGYyZmIzNGFmN2FmYmY3NTk1YjYzMTRjYmRiOWRhZWRhZTNkNTc2MjIzYTEyMzUwZDE0NjA1YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OTU0M2ExNjZlZmE1MjQyNGIxZDdlN2ZmYjA5MWI1ZWViM2EwOWFlODMzMTI1MmQ5ZDY4NjVlMDJmYjJiMzMifQ"
+        },
+        {
+          "resource": "repo://src/recall.ts#L239-L242",
+          "version": "repo-lines-v1:sha256:bc04f464d7b901b515585d587ace6face96bfa3fabcb9bd8f1cc5a10e859c20c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5OWFiYzIzYzkyNjUwMGY3ZmJiZThhM2I1NTYwYjkzNTFmYmI4MzMyMmYyNzA0ZTMyN2U0N2E5YzM3ZTU0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg2NTk0OTBiZDlkMDFmN2UzNzhhZTE4OTRmOWVmZmExNjMwYzRiZDFkMWViYjIzOWUxZjhiYTA1MjlkNTlkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ1YTAwNGU2YWQ1NGRlZTYzOTg3ZWUzMTc1NzY4ZDYwMzk1NjllODUxOGIxMzkxYjBlZDJmMmM5NTJlOGVlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI0N2I4YThhNjMxM2JhOTFmYTY1ZmQwMjg2MjlmZjk2NzkzNzVlNzZlZGIxYTUwYjVhNjBlYmJiOTFkYzM3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_05cd6f18fcae4a9b9a705c0da1483554",
+      "statement": "The context block combines the user profile, unfiled conversation notes and a folder index under a character budget, trimming the index first and showing an empty-memory line when nothing is saved.",
+      "evidence": [
+        {
+          "resource": "repo://src/recall.ts#L257-L284",
+          "version": "repo-lines-v1:sha256:e4b80172918427529ae27d1d3a748301d8c36bb228699f09b144a3028da5a5f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NThjMmNlZmNkYWRiYjYxZGI4ODQzNzdkYmZjMGI5MzdkM2M4NzBmMmJhNGI4MzFjNzU0N2EwNGNmMWNhMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNjhhOTdiOWNjN2Q4ZjllZWUzODFiMjE4NDNlMGZmZjc3YzgxNjcwZGFjMTA1MDEyODEwZTY3MzViNmJiNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b775a97a2f9b427c98077a1f17635b63",
+      "statement": "Pending notes shown in recall are unprocessed conversation feed rows, newest first, so facts the user just stated are visible before the pipeline files them.",
+      "evidence": [
+        {
+          "resource": "repo://src/recall.ts#L210-L213",
+          "version": "repo-lines-v1:sha256:7abfdeea3f118b8ca987d6613d85dd97730ba40a928fec4428586e74142f854b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM2ZDBkZWI2YmIxZDAwYWEzNzAzMzc4MjE0MTFlMTljODFlM2VlNWUxYjc4MTU2ZTAwYzllNjZlODFmNjFjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg1OTgzNTA3NzRjNzQwYzRmOTdhMDhkNDBjMDZmZWQzYWU5NzZmMjEyNGM4N2I4Yjg1ZWRlMzUyNDQ3ZjVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQwNTY5YTdiNWZkYmE2NzU0MDEwMTg0Y2NhMWJhYzI3OGZjZTM1ZDJiOTc3NDlhNjliNDYxYjU3M2Y5MTczNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_94065069d9784b5798e5bc9adf108c6c",
+      "statement": "The recall processor installs the context block as a tagged system message each step, caches it per request, and rebuilds it only after a step that called remember.",
+      "evidence": [
+        {
+          "resource": "repo://src/recall-processor.ts#L72-L113",
+          "version": "repo-lines-v1:sha256:1cf9e257e42b3c11900d2aff5cec9786a6f7431e6b3e43089f9fea08ccea4e16:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NDJmOTY1MDllY2I1NjA2MTIyOGE1MGJhY2NlNDc5YWQ0OWEwYWY2YzExYzQ4MmU3MTM2ZTUwYTNhMTRlZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNTE3ZjZkOWEwMjk1YmIzNDczYjc3NWJhNDZmYWNkNDUyOTIxYWFhYjg2MjNmZTZhNGIwNjg1ZWM5YzQ3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_62337b1310ed4b8991ad1f295f5ab95d",
+      "statement": "The remember tool derives its feed sourceid from the thread id and a sha256 hash of the normalized note, so repeating a note in a thread is a duplicate that inserts no row and triggers no early pipeline run.",
+      "evidence": [
+        {
+          "resource": "repo://src/remember-tool.ts#L91-L118",
+          "version": "repo-lines-v1:sha256:0e607ac3889702ee301f5e4ff000f902935e1add07d932bc5cc2d49846b72404:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MDRjZDQyMDA4MGQ2ZmM5ZjRlMmM2NmI3MjFhODdjMDBjMTNlNmM2MGM1OTZmNjJhOTM1NDA5ZGU4NzhkMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MTlmMGRhNTljOThhYjcxMzBkZDQ4MzZiYmQzN2I3MDI5YTA2NDdlYjc5M2UxZmZmMjU3ZWU4NWJhMzU4OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjOWNjMmNjZTJlYTljZGYxOTUyZjA4NjNhNTlmYzBlZTA5OWYwYmMyMWI5YTQyZWMxZmVkZTY0ZTUwYzM4MDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T21:56:55.678Z"
+  }
+}

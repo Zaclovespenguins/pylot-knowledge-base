@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5455350a1c17d663716d7177b7a2deb9a8dfda21bc288f3df11bf5e1915778ed",
+  "claims": [
+    {
+      "id": "claim_3ce743e1185d4b3cab7f1a174db6f22c",
+      "statement": "loadKnowledgeBaseConfig validates both cron expressions with validateCron at load time and throws an error naming the offending variable, so a bad schedule fails at boot.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L72-L93",
+          "version": "repo-lines-v1:sha256:b45184cc4441f90a747d165871c4e15c675d36ccf31fbc87c5898e37b16135b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5MjUyYWQ5MmYzOTgxNGRlZTc1YTE2YmJjNjA2YzYwMzMwNTJiNmY5NjQwNjUzNTQ1ZmM5NmZiZmQ4ZjAxZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NWFhNDQxZjAwZjFjMmUxZDRiNzk2NDFmZGJiZWU2MTc5ZTFiNGZlMGI0NTA2ZGI0ZGZlNGFiMjhjMTZjNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bf5723a5fad450585e3dcf900bf86f6",
+      "statement": "Only the exact string false (case-insensitive after trimming) disables the module; empty strings count as unset, and invalid positive-integer variables warn and fall back to defaults instead of failing.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L54-L65",
+          "version": "repo-lines-v1:sha256:ebfc1f66d884c9823388d8ff2c8819dfcc1a6c0b5e80fc80218107aa160c7ac6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NDM5MjlhMDE4YjU0MGI3NDI2YjU0Mjk1YTBkMzkwM2I5MGNkZWYzODY0ZDEyZjA3NGEzZTA4M2UyMmU1YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMWQ3ZmIzMWVkNWJkOTBlNmRhZDAyODQ2ZTk4MjM2ZDZiZTNjZjQzOGYxZjE0MTQ1NTBiZGE4ZTljMTUyNGMifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L94-L96",
+          "version": "repo-lines-v1:sha256:585aa441f00f1c2e1d4b79641fdbbee6179e1b4fe0b4506db4dfe4ab28c16c54:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIxNWMwOWQzZTRjN2I4ZjNhMjZmZjE0ZjMxNTA1ZDlhNWVkODE2NTliY2ViZTE0OGU1MDdiOTJiMjIxNGFkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1ZmEwZjExMTdiNWVhNDA0MzQxNDBkZGUxYTM0MGM3MjBkZGJmMzI2MjEyZTE5MTgzOGQ0YjE1NmQzMTZiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiM2U3Y2QwYzNhNjIzMDQ3NjY4MTYxZDEwNGU5OWQ4NjIwOWNhM2U3NzU0YTI1YjExOWE0OTA3ODc4MDQyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIzNGIyMDE0NWEyN2U5NzdiMTA3YmU0NDEwMzBhMTE0NjYxZWMwZTEzMGIzY2Q4OTM1YTkxMTRkNjYxZDZlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13ae3e7f1a3f4d86adb5ac79cf194e3e",
+      "statement": "Prompt templates are inlined into src/prompts/templates.generated.ts by scripts/gen-prompts.mjs, which the prebuild, pretypecheck and pretest npm hooks run, so bundlers cannot lose the markdown files.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:dd342be47115401cbc4b90248eee20c7747574197896cbd834f9e15eb08e7026"
+        },
+        {
+          "resource": "repo://scripts/gen-prompts.mjs",
+          "version": "repo-file-v1:sha256:0454512233e422b4f4aa98e3e85e3b2d7f9affa414681dcf8a0ad630c8a31748"
+        }
+      ]
+    },
+    {
+      "id": "claim_db7b6b2e36a74fbb8b875b80ca40f09c",
+      "statement": "An editorPromptPath override is read from the given file resolved against the working directory and a missing file throws an error naming the path and option; otherwise the bundled template is used.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompt.ts#L37-L55",
+          "version": "repo-lines-v1:sha256:b992c796a56a2a1eb49abf99f7be49af9773da8d682a19a8b1f9519833cf009d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYzAyMzJkZjEwY2U2YTk5NGEyYmFiZThhM2RmZDMzMDFkNWRkZmU1ZmNjMThhNzExZTM2NTc3OTJlY2Y2YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NmVmMTA3YzY1OGVmNmE0NzcyM2UwY2YxNmUwOGY4ZTE3MTU4MGQyNTc5ZWZlMDZiYzBiZTg1ODhkZjQ3NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89ac3982b29c46c8a53b0036d27e8210",
+      "statement": "The package is ESM requiring Node 22.13 or newer, publishes only dist, lists @googleapis/gmail and google-auth-library as runtime dependencies, and takes @mastra/core, @mastra/mcp and zod as peer dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:dd342be47115401cbc4b90248eee20c7747574197896cbd834f9e15eb08e7026"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T00:26:36.205Z"
+  }
+}

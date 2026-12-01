@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a08eced813bca69eb3362dba96891df6574c603ddabdafb40efb73b842d5c314",
+  "claims": [
+    {
+      "id": "claim_973151e383bc43e9955be26a61600663",
+      "statement": "Connectors never call external services directly; they invoke injected MCP tool maps through callMcpTool, which converts server errors and validation errors into throws.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/types.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:546bc2e78478e14ce1cb50d51e834c46cf17a883138bfcce4c5c35b985046b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MTE0Y2UxYTljNzdmY2FmOTM1YzU1Nzc0NjlkYTUzNmMxMGZhOGY1ODk0YWEyNjQ2ZDFlYjZkZjRmNWYwYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMzA3MTc5ZmE5NjlmYjE1MjhjODJmNWNmZGI5YmNmN2EyZDA3ZjlmN2M5YmJhNWY3ZjgwMzBmMmM5MWNhNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjM2VlNzc3YzljYTk3ZGUwZGU5ZTFlZTBhYzViOTQzNTZlMzQ1YWE2YWY2ZjhiMWE0NTBlNmFmMzYyYjhkZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87ba330776ec48d2b1bde2e8b5dc2fcb",
+      "statement": "createDefaultConnectors skips a connector with a warning when its prerequisites are missing (Gmail needs GMAIL_USER_EMAIL plus GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN unless a gmailClient is injected; iCloud connectors need their MCP tools; unknown ids are skipped). Unset MEMORY_CONNECTORS enables the default ids, an empty string enables none, and amazon-orders is opt-in.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/index.ts",
+          "version": "repo-file-v1:sha256:7a9e10665c8afcac23596b4450efacce59163548bed4f440a6856521f8417ebd"
+        }
+      ]
+    },
+    {
+      "id": "claim_37d2483805ba463d90ef1195db05277c",
+      "statement": "The Gmail connector lists message ids with a server-side query (-in:drafts -in:trash -in:spam after:<epoch seconds - 1>), follows pagination up to 100 pages, and fetches at most maxPerRun (200) of the oldest-first ids per run. The first run looks back 7 days; the overlap from the one-second step back is absorbed by the feed's unique constraint.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/gmail.ts",
+          "version": "repo-file-v1:sha256:bbe65935119e5086edeb0f43d7edc469ea14dcddd6abf4089bd1fefcfb53c163"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4a34276011c4437a6b7547ee82aedd5",
+      "statement": "The iCloud calendar connector is a forward snapshot whose cursor is only the last-run time; per-occurrence sourceids make recurring events distinct, and edits to already-ingested events are not picked up.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/icloud-calendar.ts#L21-L28",
+          "version": "repo-lines-v1:sha256:ed8669710284a54be2f328eb9b17b709f80349836110d521453d7920c352a549:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYzMWQ4NTVlZjVmY2Y1NzJmNmE5MjBiN2VjNjBiZThmNDBhMmE5ZGEzMjdkODI2MzZkNjYzNDdiNDEwNTZkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMwOWZmMDY5ZTU5MGIwMTk1MWM1MTdmZWI1ZmZjYmJkNDllZDE5MWFlNzZiMThiOTNlNWVmYTBhZWRhZWU3MiJ9"
+        },
+        {
+          "resource": "repo://src/connectors/icloud-calendar.ts#L54-L76",
+          "version": "repo-lines-v1:sha256:e7751696214c1ffdedafc5f0a5bce0805f671cf878c76dd1701c523ee443c7ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7fc46422689421d83382c365ad75fb8",
+      "statement": "The iCloud mail connector has no server-side date filter, so it lists up to 50 items per folder and skips older ones client-side, with sourceids of the form icloud:<folder>:<uid>.",
+      "evidence": [
+        {
+          "resource": "repo://src/connectors/icloud-mail.ts#L88-L135",
+          "version": "repo-lines-v1:sha256:1314601eeaf76f91e04ce014eba520fda988534bb648f8cd393ca898b3f2ec4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNTg4YTQwYzBlYTRiNmY0MzkyZDE5ZjRjYWFjMzhkMWE1NTQxZmZhN2RiYWQxOWVjOWU2MzYzZmI2YzMxYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MzFkODU1ZWY1ZmNmNTcyZjZhOTIwYjdlYzYwYmU4ZjQwYTJhOWRhMzI3ZDgyNjM2ZDY2MzQ3YjQxMDU2ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T00:26:36.205Z"
+  }
+}

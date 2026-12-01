@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/feed-storage.md": {
+      "gitHead": "489203392df6ac3f3c942f062a1ebf35ee1bd76a",
+      "sourceFingerprint": "sha256:263c1375d1c6f31b0c20f6ff9b5062d34ea29c6f99c9a8d50b674a992edec259",
+      "pageVersion": "sha256:5ddac3ec3272312104c34b8406b881e328f0433753aa35b5d2bb648d3000ffae",
+      "completedBy": "opencode",
+      "completedRunId": "34b064ee-52bc-47b7-8659-c82156a885da"
+    },
+    "/openwiki/architecture/overview.md": {
+      "gitHead": "6f26e5ccc1e7946d647965652b35d561ded268bb",
+      "sourceFingerprint": "sha256:884ffc50cbec0a559fdff6407bdba22b8c0b5263997b6e6b289aab84484398d8",
+      "pageVersion": "sha256:d87a3b62cde90e48a6c8d11e90596bcef04fb99ddf8dda9305869b09efab1e1a",
+      "completedBy": "claude-code",
+      "completedRunId": "4524f865-d228-4844-a85a-7e18f1b2a197"
+    },
+    "/openwiki/architecture/page-store.md": {
+      "gitHead": "6f26e5ccc1e7946d647965652b35d561ded268bb",
+      "sourceFingerprint": "sha256:884ffc50cbec0a559fdff6407bdba22b8c0b5263997b6e6b289aab84484398d8",
+      "pageVersion": "sha256:6030cc8232e240ad4f4f748c3dcabeaeef5398904014b89cb6d61c24211b67e8",
+      "completedBy": "claude-code",
+      "completedRunId": "4524f865-d228-4844-a85a-7e18f1b2a197"
+    },
+    "/openwiki/architecture/triage-store.md": {
+      "gitHead": "489203392df6ac3f3c942f062a1ebf35ee1bd76a",
+      "sourceFingerprint": "sha256:263c1375d1c6f31b0c20f6ff9b5062d34ea29c6f99c9a8d50b674a992edec259",
+      "pageVersion": "sha256:98710496cb29ab5107c1e182c947943fec1ab65d60939d4e5423c5aa83341ac1",
+      "completedBy": "opencode",
+      "completedRunId": "34b064ee-52bc-47b7-8659-c82156a885da"
+    },
+    "/openwiki/integrations/connectors.md": {
+      "gitHead": "6f26e5ccc1e7946d647965652b35d561ded268bb",
+      "sourceFingerprint": "sha256:884ffc50cbec0a559fdff6407bdba22b8c0b5263997b6e6b289aab84484398d8",
+      "pageVersion": "sha256:a08eced813bca69eb3362dba96891df6574c603ddabdafb40efb73b842d5c314",
+      "completedBy": "claude-code",
+      "completedRunId": "4524f865-d228-4844-a85a-7e18f1b2a197"
+    },
+    "/openwiki/operations/configuration-and-build.md": {
+      "gitHead": "6f26e5ccc1e7946d647965652b35d561ded268bb",
+      "sourceFingerprint": "sha256:884ffc50cbec0a559fdff6407bdba22b8c0b5263997b6e6b289aab84484398d8",
+      "pageVersion": "sha256:5455350a1c17d663716d7177b7a2deb9a8dfda21bc288f3df11bf5e1915778ed",
+      "completedBy": "claude-code",
+      "completedRunId": "4524f865-d228-4844-a85a-7e18f1b2a197"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:300c75985168de97f5aa58b56880107365c9ff6b3e12b6b88730b57554f1713e",
+      "completedBy": "opencode",
+      "completedRunId": "909bbd8f-0eb7-4bc0-95b6-52f3003bf6c6",
+      "gitHead": "489203392df6ac3f3c942f062a1ebf35ee1bd76a",
+      "sourceFingerprint": "sha256:263c1375d1c6f31b0c20f6ff9b5062d34ea29c6f99c9a8d50b674a992edec259"
+    },
+    "/openwiki/testing/test-suite.md": {
+      "gitHead": "a8029077818dc00932e3116daa1cb894dedad2eb",
+      "sourceFingerprint": "sha256:68fb3f11236650258d11672fbf7845706dd55caa3b667c07acbe4dd4f2fa1e01",
+      "pageVersion": "sha256:febb24c7e09208ccefff62de21b9945c56246ce7774c230cf7270e2b91458674",
+      "completedBy": "opencode",
+      "completedRunId": "87aa4c1d-8cd3-4027-935c-c9db933f1347"
+    },
+    "/openwiki/workflows/memory-pipeline.md": {
+      "gitHead": "a8029077818dc00932e3116daa1cb894dedad2eb",
+      "sourceFingerprint": "sha256:81acfe9d27d71b8b1f06469193feaf9e9922d514e1d8ed7172c935731a0b1296",
+      "pageVersion": "sha256:8750c362b4fd402cadab6ca222cfaacc751070d054c6cab0755a5f7195dd4fa4",
+      "completedBy": "opencode",
+      "completedRunId": "8ce7e687-c19e-44f6-87c8-2dcef81e2396"
+    },
+    "/openwiki/workflows/recall-and-remember.md": {
+      "gitHead": "a8029077818dc00932e3116daa1cb894dedad2eb",
+      "sourceFingerprint": "sha256:68fb3f11236650258d11672fbf7845706dd55caa3b667c07acbe4dd4f2fa1e01",
+      "pageVersion": "sha256:0bf3909015916f8faf42b91cae4e42c6b9f40121632ba4229e1d3544b09af636",
+      "completedBy": "opencode",
+      "completedRunId": "87aa4c1d-8cd3-4027-935c-c9db933f1347"
+    },
+    "/openwiki/workflows/triage-pipeline.md": {
+      "pageVersion": "sha256:4ac6f9596234d7ff7c260e1b404d5a5645b5c5ddedb680bba269b7452c4d5e26",
+      "completedBy": "opencode",
+      "completedRunId": "909bbd8f-0eb7-4bc0-95b6-52f3003bf6c6",
+      "gitHead": "489203392df6ac3f3c942f062a1ebf35ee1bd76a",
+      "sourceFingerprint": "sha256:263c1375d1c6f31b0c20f6ff9b5062d34ea29c6f99c9a8d50b674a992edec259"
+    }
+  }
+}

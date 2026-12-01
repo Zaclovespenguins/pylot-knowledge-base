@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8750c362b4fd402cadab6ca222cfaacc751070d054c6cab0755a5f7195dd4fa4",
+  "claims": [
+    {
+      "id": "claim_8b132237e1bb4bc5904d7608f157b775",
+      "statement": "Only a run whose editor finishReason is stop marks its batch processed; tool-calls or length finishes, or a thrown error, fail the run with nothing marked so the next tick retries the same rows.",
+      "evidence": [
+        {
+          "resource": "repo://src/pipeline.ts",
+          "version": "repo-file-v1:sha256:4543176d2fc7beab1b88665f965d7e8b42c5f3cbd5aae4f76c7f9972c034d9b8"
+        }
+      ]
+    },
+    {
+      "id": "claim_add1d1e0a0174bd183d2f423792157e1",
+      "statement": "The pipeline's single-flight lock is an in-process boolean checked and set before any await, so a concurrent call returns skipped with reason locked.",
+      "evidence": [
+        {
+          "resource": "repo://src/pipeline.ts",
+          "version": "repo-file-v1:sha256:4543176d2fc7beab1b88665f965d7e8b42c5f3cbd5aae4f76c7f9972c034d9b8"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bd1c5ce41ec45b38edaf1c25e402074",
+      "statement": "Only schedule and manual runs poll connectors; remember-triggered runs skip ingest, and a run with no unprocessed rows skips without calling the model.",
+      "evidence": [
+        {
+          "resource": "repo://src/pipeline.ts",
+          "version": "repo-file-v1:sha256:4543176d2fc7beab1b88665f965d7e8b42c5f3cbd5aae4f76c7f9972c034d9b8"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7190e5656ee476586c8668ded55f375",
+      "statement": "The pipeline rebuilds the page index in a finally block after every run, including failures and skips, and an index error is only logged so it cannot mask the result or hold the lock.",
+      "evidence": [
+        {
+          "resource": "repo://src/pipeline.ts",
+          "version": "repo-file-v1:sha256:4543176d2fc7beab1b88665f965d7e8b42c5f3cbd5aae4f76c7f9972c034d9b8"
+        }
+      ]
+    },
+    {
+      "id": "claim_16cca89538d740c78af63af85c585192",
+      "statement": "The feed block keeps rows in order while the formatted text fits the character budget but always keeps at least one row, and returns exactly the ids that were marked on success.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompt.ts#L140-L161",
+          "version": "repo-lines-v1:sha256:819da8c7285d241df96a14d90582819bee7e93c6f4aca92694210c750c507ec5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YjA2YmRiNGNiMzMwNDFmODQ4YjJmMzE0NmMyYTQ0MGYxZDBmYjRjYjMyYTk5NjBlMzg0NjRiYTc0NjcyYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NWNjMGJiOTE0Y2FiNTFjNjM2MDRmZThlYjYxYjg5Y2Q3OWZmODQ4ZmE0MGZhNzhkMzE1MzBiNmFiZjAyNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de2f9764c3c34b838eb721ce419d1fe0",
+      "statement": "Editor tools log every call's result under the run id carried in request context, and return expected problems (existing page, missing page, unsafe path) as ok:false refusals instead of throwing.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools.ts#L430-L438",
+          "version": "repo-lines-v1:sha256:03528231381628d9887133f2be48570624d5b183a8f106c7f662a4a3f303838a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY5ZWUxMjU3MzNhYjVlZDQyOGUxNjVkNjlkNWFhNjdiYTQ3OTc3YTBhODNhY2NiMzYxNjI5N2FiNTUzNTUzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjk5YjAzM2EyOTcwODA0MzU2ZGYyMjMzODU2YWJmMDgyMmE5ZjIzYmZjZjZiZDYwOTEzMmE2MWFiYzFiMjI5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/tools.ts#L81-L100",
+          "version": "repo-lines-v1:sha256:65e79ee6240672696cf53a719f86a4020884422747925dc76ea54f13552da363:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YmQ5OWJmYmE0YmNiZTM5NTA5NDc4NjE5ZWViN2NhZjg3M2E0MzM5NmEyZmFmNjQzYjFiODczZWZhMTNjODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_030d1799c7b64b9ab30e55f0ee19d388",
+      "statement": "An afterToolCall hook logs input-validation failures, which Mastra never passes to a tool's execute, using best-effort logging that cannot fail the call.",
+      "evidence": [
+        {
+          "resource": "repo://src/memory-agent.ts#L55-L91",
+          "version": "repo-lines-v1:sha256:a04c07b37431178465b395cb444531400a82e505466b2d1ba7543a4e13e9cc26:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOThiYTQ2MTcxZDE4Zjg0ODgwNTAyYjA5OWU0ODJkZGMwN2VlY2JkMWE0NmQ1ODFiNWM5ZWNmYjEzYWE4YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a059c1eca04491d981c3273e246a7a4",
+      "statement": "The memory-pipeline workflow schedules itself with inputData trigger schedule and disables autoRestartActiveRuns so crash recovery never re-drives the editor step.",
+      "evidence": [
+        {
+          "resource": "repo://src/workflow.ts",
+          "version": "repo-file-v1:sha256:411303afaae1f2fd00a2fc157a2bbf2fc78348f70aa62b14499001dd13440bf5"
+        }
+      ]
+    },
+    {
+      "id": "claim_f53e1627e4a0448c82ccac2035dd5d05",
+      "statement": "The debounced trigger restarts its timer on each call, logs failures instead of throwing, and unrefs the timer so it never keeps the process alive.",
+      "evidence": [
+        {
+          "resource": "repo://src/debounce.ts#L1-L46",
+          "version": "repo-lines-v1:sha256:def43e2141f5f2ba61998a9993e47ae8fdb075efb212a5d481173946d22dfd7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNjFjZTJlZTdhMGM4MWVjYjc1MjE5NGFiZTZmNWE4ODI5YWVkNTUzMGI4OGRmOWEzYTdjY2U4ZTUyMDk2ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T21:58:46.277Z"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d87a3b62cde90e48a6c8d11e90596bcef04fb99ddf8dda9305869b09efab1e1a",
+  "claims": [
+    {
+      "id": "claim_582c8538e97c4b798de67ae871865e01",
+      "statement": "A disabled knowledge base creates no storage or store and returns skipped pipeline results, empty recall and no-op start/stop, so a misconfigured path cannot create files on an opted-out machine.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts#L107-L139",
+          "version": "repo-lines-v1:sha256:cfe7440d8289acf15a8784ade43fee28fb23a1bf1ad674800821e194ddb2062e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MmIzYzc5OTE5MjkwZTcyMGRkMDQxMWEzMjI3NzZiZDZkY2E3YTkxZGU1NWM4YmE2NWZkMGY2MDVmZDJjMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2Yzg3OWRiZDU5NWRjZDYwZTA0M2E2OTAyM2ZlOGFkNjBjNWEwZDMyMjU1YzdlMWY4MzA5ZDI0NTI5N2Q4ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYzdhOTE2ZWI1ZGUxMDZjMjRjNDliOTY5ODcxMDE1OGFjMDkxY2YzMDU2NzZkYTQ2ZTIyYTZlYWExMjczNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MDA2OGM4OGFiNDI5MjliYjdhMTY5NTY1ZGIzM2Q2NDhhMjg1MDU4MGQ3MWE4N2VkMzMwMjEyYTA0ZWY5ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f93c748f3b844002b8cf2a9fafa1c876",
+      "statement": "createKnowledgeBase wires feed storage, page store, editor and triage agents, pipelines, workflows, tools and the recall processor, and exposes only search_memory, read_memory, remember and todo tools to the main agent.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts#L138-L208",
+          "version": "repo-lines-v1:sha256:adb4eeba44b50ebce014cc931ead606ed2c6b4222a0f3a4f37845de3000356ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzM2ViNWNkNWQzYTk0ZjZmZDIzNzhiYTBkZmM2Mjc3NGM1YjBmNmZkZjQ0NmM2NzdkYjIwYTgyMTg1NTIyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYWNjMjFmMDg1MWExZTA4YzI0NmM1ZjRmOTJmM2JjYjkyZTNmNzY3NjQ4ZmY4MmM3ZmU5YzRlOTk1NTc2ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMDg0Nzk1YTI1YThjYWNmZjNiMTcwOWI4YWM1MzYzNmE5NjVhNDQ1MTBiZWZiMjQ2MmRkNDc4ZGQwNmE0ZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_caae453d8e19427398ea06fbce80169e",
+      "statement": "start() is memoized and initializes feed storage, page store and triage store; stop() cancels the debounced run and closes both database clients.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts#L210-L224",
+          "version": "repo-lines-v1:sha256:b42fabd3d1e98e6237d08d1ba0b4d695a5839125094ee70f65716a4a3beadc11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYmFkZGE4YmRlZTIxYjNhNTRiOTcwYzdlZjQyOWRkMDFjZDY4OWNkODkzZDg0MDc1ZTczODI1YmYzOWI0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NTczNWQyNmI1ODAyMmJiYjA0M2EyN2Q4OGM1YjllNjUwYWNkMzM0NDRhNDcwNjNmOTA2YTY0NjMyODJkMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDQ2MmQwNzIyZmRmYzA2YmE3YmZlNWMyMTA5ZThhM2RlZDY0N2U3MGNjYTY4MTU1NzBhOWU4MzE1ZDBkM2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d7cbb0827fd4099a35cf0ae80c73a00",
+      "statement": "A test enforces the package boundary: non-test sources may not import outside src/ or from packages absent from dependencies and peerDependencies.",
+      "evidence": [
+        {
+          "resource": "repo://src/__tests__/module-boundary.test.ts#L1-L49",
+          "version": "repo-lines-v1:sha256:0fa8fa4490429fb83dc9411e831d7565fbcd8654a25b5dc7ca60e3ded825d4ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYTY3OGI2MTg0ZjllN2JiODQzN2JmNmY3NjM3MTJhMTVmNmJiMDllNDJkYzVmNDE2YjFhMDEzM2QwZWMwZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T00:26:36.205Z"
+  }
+}

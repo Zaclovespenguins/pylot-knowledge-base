@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:98710496cb29ab5107c1e182c947943fec1ab65d60939d4e5423c5aa83341ac1",
+  "claims": [
+    {
+      "id": "claim_5b15956b7602484487b8c8cec4f87c39",
+      "statement": "TriageStore.remove(id) deletes the triage item and returns whether a row went away; it ignores the row's status, so a dismissed item is still removable, and the store does not decide whether a delete means a hard delete or a dismiss.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-store.ts#L215-L224",
+          "version": "repo-lines-v1:sha256:b761c4fbaa2e0f0ca9574481a715d6abaa09ba592bd52bfb0b246d8c833525d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MTk4Zjk4ZDk3MTMwNzkyNjhlZThhZTE4YjMzZTRkYmRmNjI4NjIxZWZjZWE2M2U1ZGZkOWQ4ZGZkMmY1YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3Njc2NWNlZDhhYmYwZTUxMTQxZTQxZGM1NjE4Mjg0MDA0MjBhOTUwMzczMDY1ZjcyYTRiNWI0M2I4NGYyNzYifQ"
+        },
+        {
+          "resource": "repo://src/triage-store.ts#L56-L58",
+          "version": "repo-lines-v1:sha256:54e69f74ab21b435974f84beb02fa526676b242ed72bbb72a7c971977c335a36:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBjNDU4ZWI1MGEzNzhhMzEwMDUwODVmMTY3MzBjYTExZGYxMmQ5NGI0MWQ4ZGIwMGRlYTA3OWEzNDNkNTJiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI3ZDIxODA4ZDVmOWUzNzE2NDIyN2MwMzljMTM3MjU2ZDFjNzEwYTA4NGRmZjM5MDg1OWU0N2U5MDUyM2Q4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAwYzAyMGUxNzNkMGNhYzg5ZDI4MzEyNGZhM2RkOWFjZTlkYjgwYThmMzljYTM2NDc1NWM5NGZiOTc2OGU0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE0MWU3NmQ3MTE4ZjM2M2RiZTNlZWNhM2M1YTJmYWEzNmJkMjQwZjQwMDM4OWQzMzVhOWZlZTVlOGRhODlmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93a98acc6a5b48df820cd8bbef4d3361",
+      "statement": "TriageItemPatch.detail and dueAt accept null to clear the stored value while undefined keeps it, and TriageItem keeps its read shape with those fields undefined when unset.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-store.ts#L124-L138",
+          "version": "repo-lines-v1:sha256:3bab310f46ae3d4c7fc1a21559cc9296eafa55b26981d0aee251aad1728983c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OWRhOWY3OGVhNzVjMjk0Y2Q3OTcyYTEzZGM4MWQ4YTg5MDI1MzRiNTAxYzI1NmZmMDA4MjhhYjEzOWU4NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYmQ1NjdhYjgzN2Y1ZWJmNGEzYTFkM2ViNWVmZmQ2YmRjNjUwN2QxZWZhOWNlZmQwODc0Yjk0YWZmMTA2NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlZDExNmYxZDM5ZTBiZTczNzBjMDNkNDliOTBhZTM3ZmY2MmM1ZGM0ZGEzZWZjMmI3NWNiMmE2ZWUwNzJlODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMWZkNzA3ZWUyZWMwMDRhOGIwOGEyMjcyMDk5NWFmNWMzMDVlZTNhNzViOGI5YzI0ZTVjMDYxZDA2MWZhYTkifQ"
+        },
+        {
+          "resource": "repo://src/triage-store.ts#L33-L45",
+          "version": "repo-lines-v1:sha256:d474608384a8a29343a55919011e54175afef9158bc891f34971a849c52a4b9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNzEyNTY1OGQyZWZmMjM0Yzk5ZTNhODJlYjBmMDUzY2RhNzRmOTkzZGY3YjhlNjNjYmZmZjcxYjI2MDM5OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YzY2ZWRhNTRmMDBjMmRjMjgxZGRlYzM0MmMzN2EyYWFlNzQyNzBhZDA1NTViYjg0YTU1MzYyM2NmOGQ5ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMDY5Zjg4YmE4MmQxMjk5M2YxYjBhZmZjMDViZjc1NWJkNjc5NjU5MzY5OGM3MzkzZjA2NzIwNDBlZjkxNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb99536de35b44dbbc88be75a682cc6e",
+      "statement": "upsert dedupes on a key of kind plus trimmed lowercased title, merges new source row ids into the existing list, and only fills in a detail or due date that is currently empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-store.ts#L226-L258",
+          "version": "repo-lines-v1:sha256:ef13a644dcd254c9c7fee6944e44f0036861d1a892f0207293c8080e996e6734:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxN2E1NTVmZjEwYWIyZmNhZjVjZWVlN2ZiYzY2NTQ2ODM1OGVlZDJiMGFmZmI4NWY5YjNmMmUwNmRkMjljYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZDRiNzUxYmFkMDEzNmFmYjg5OGEzZGZlZjNlNGMzNmM4OGY1NDQ5ZWRjMjE5MTVkNjE0NTgxMGQwZDRmZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjODJlZTYyYWYzOTYxNjFlNjhkOWJkMjY3YzMzY2MwYTQwOTAxYzBlZjkxOTU5OTY3YmQ1OThjMzE5ZjlhNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1OTYwNjkzMGU5NTA0MmQ3YzJkNTljZTRhMjNmM2UxODcxNTQzZjM0ZGNlNjY5MjQyYzFlOTM1M2YzZmI1NTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4abf623697047beb15622cf6304843c",
+      "statement": "The triage_items table and its two indexes are unchanged from the previously pinned commit, so moving the package pin needs no database migration.",
+      "evidence": [
+        {
+          "resource": "repo://src/triage-store.ts#L62-L78",
+          "version": "repo-lines-v1:sha256:f70db7160d34219615aad6fba22327dd2bc59e057b999c127c513cc8259bccab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZDE1NzNkNWVlMzVjMTk2NTU4YzhlZmQzYmI0MjA2ZTU0MWM3NDQ4YTU1YzNkYWVjYjkzNzI2MmUxYzNiMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNDFlNzZkNzExOGYzNjNkYmUzZWVjYTNjNWEyZmFhMzZiZDI0MGY0MDAzODlkMzM1YTlmZWU1ZThkYTg5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhN2Q2NDRhZDNmMzFkZGMzNzZkZTdjYzYyNzFmNzMyNjY0YWE0ZjU4YzBmYWZlYjZiM2Y5Mzc3ZjE5ZjgxYzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T22:05:05.924Z"
+  }
+}

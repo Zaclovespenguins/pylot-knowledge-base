@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5ddac3ec3272312104c34b8406b881e328f0433753aa35b5d2bb648d3000ffae",
+  "claims": [
+    {
+      "id": "claim_0724c932dacb4b3b8f04c3d710d0a70c",
+      "statement": "ingestEvent inserts with INSERT OR IGNORE and looks up the row in the same transaction, returning inserted=false plus the existing row id when (source, sourceid) already exists.",
+      "evidence": [
+        {
+          "resource": "repo://src/feed-db.ts#L14-L27",
+          "version": "repo-lines-v1:sha256:2bf8c75e4d5a867f1a6d52fdde81ebb7f75cdb2f75f7e299a8f0c3b9ef940573:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZDE1NzNkNWVlMzVjMTk2NTU4YzhlZmQzYmI0MjA2ZTU0MWM3NDQ4YTU1YzNkYWVjYjkzNzI2MmUxYzNiMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMzdkZjIxODJiOWRjOGU2MjU2Zjg3MmM5MDk2YjUyYWEwYThmMjcxNGEwMTQ4YjdmYjZjNDBiN2E1MTgzNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYTIxNmM0NDBjZTJjMTdkM2UxMzI3ZDcxMDE5ZDYyYmVlN2YxZDNjMzg0YTZjMThiYTBiYjEzMDZmYTg2OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZDBlZWJhN2MyMjM2ZWM1OTViYzU3MzU1YmVmMjA1Y2MzNzA3ZjlkNDBlMWU3ZTU0ZDc1NzUxMjBjY2Y4ZmIifQ"
+        },
+        {
+          "resource": "repo://src/feed-db.ts#L169-L185",
+          "version": "repo-lines-v1:sha256:62d8ecaf5663512c8a179706a0b2d1991ab7d590003f44a5ffeab4582c2953d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OTM2ZjVkNzg3NGQ0ZGFiNjJhM2E3Y2Q3OWY1NTY0NzczOTBhY2RjNWE0NWY0MzE1YzRlZGY0ZDM0OTI2NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NzZjMzhlZDA4MjYxYzEzYjc3NTg5MTQ4NDEwMTllZmZkZmExYmJiYmIzNmM0ZGZhMDM4MTU0N2QzODExZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwYmM5NWExNWEzY2VhM2U5MGNlN2NjN2U2MzA3MjE3ZmQ4NGJmMzdhY2IyMDc2ZTBkZDQ0Y2QxYzZiMGRiMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80fa2b23ab43432b992ecd34ba7f0557",
+      "statement": "Every storage call retries once after SQLITE_BUSY, reconnecting the client first because a busy error leaves an open implicit transaction that would make later writes appear to succeed without committing.",
+      "evidence": [
+        {
+          "resource": "repo://src/feed-db.ts#L328-L345",
+          "version": "repo-lines-v1:sha256:1ba7124b29bd4c76c9e217313c71453923a019ce774e601c5a80fe9f3f64ecee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYTA3ZmUyMTEwZDY2YzQ3YWY3ZmY1ODI2ODYxODdiNWNjNTM0MDRjZDkyZTc1M2FiOWI2ZmNmN2RkOWNlY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliOWJiM2RhOWIwZTlhMzg4NWQ5NGMxNDA3NTk5ZjU1MmI0YTg1ZjU4OWE1MWJhNThjZGFjMTMyNWE0NGZjNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcb3749fb42a4ceaa9c4ba63c08fb901",
+      "statement": "The feed has independent is_processed and is_triaged flags, so the memory pipeline and triage pipeline consume the same rows separately.",
+      "evidence": [
+        {
+          "resource": "repo://src/feed-db.ts#L187-L214",
+          "version": "repo-lines-v1:sha256:3a26d960002505f2c6c3f940656641bbb1609f386b850899fceb7f45be1cd658:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNmZjMjVhNmRhNTdjNWQxMjlmMmNjMmM3OTY4ZmFmM2JiZDYzNTUwNzVkOTQ4ZTEyZWI4NTE1ZjgzNjJjYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNzJmZmVhNTI4MGZlMTUwMDYwZGRhZTc5ZjdhNTJhNGI0ZDAzMDYyMmFkZWVjMDBjYmJlYzU4OThjZDdmZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3ZWU5ZGZkZTYyNTdjZmRkZmFmNTM5ZWE1MDJmNTk0ODkyZTViNGYwN2YwNDVhMmJjNTYwMWI5NDNhNjY4ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7934a5f5656d49d7ba75eaaa9fd3a494",
+      "statement": "runIngest advances a connector's cursor only after all fetched events are stored; on failure the previous cursor is kept and last_error recorded, and other connectors still run.",
+      "evidence": [
+        {
+          "resource": "repo://src/ingest.ts#L40-L98",
+          "version": "repo-lines-v1:sha256:6104b371cdeb7bf9c8593d3046cd88182f40390835507f0b678f87cc85ab097e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NDk5NGI1YmM1OGI5NmY0NTk5YTRhYzdhMGFmZmUyOWU0NTIzOWRkZjcyMTM1Mzc2ODBlMzgwOWRhZmFiOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30f79121a09747ab9ba500d13e5ba16c",
+      "statement": "Model-facing feed rows are flattened so body fields become top-level keys, columns win collisions, internal flags are hidden and strings are truncated to a per-field limit.",
+      "evidence": [
+        {
+          "resource": "repo://src/format.ts#L28-L72",
+          "version": "repo-lines-v1:sha256:1f8361b3659888faf9d19e96c21a18b6c5301a1da132be69cf6f6be4a8f9bd17:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5YjMxY2UyMWE3Njk4OThhN2M5MWE0ZTIwOTIyMjdkNWY5YTcwYmQ3NzM3ZmU5ZWYzMjQ0ZWVlNGI1YmQ5MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f63af0c2f4a34768be22b7d6fa2fd314",
+      "statement": "FeedStorage can look rows up by id: getById returns one row or null, and getByIds returns the rows in the order the ids were given, skipping ids that are gone.",
+      "evidence": [
+        {
+          "resource": "repo://src/feed-db.ts#L278-L299",
+          "version": "repo-lines-v1:sha256:422072609bf21ee0449cddf2df03f5956ff4107e94f41ce6ba04ce21233da16d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NzZkYmQxYTVmM2YyYTBhODFhNmFkYjY3YTNhZDYyYjI0MTY3ZGFkOTdhZGMxOTczNGFiNzBkNjBiZmZlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NWM3MjIxODE2NTUyOGRjMDNkNjU5ZDliM2NiN2E5YmYyNWQ4OWZiZDdhOWJkZDlmYzZlYjA4ZWFiMGEwMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMzg0ZDFhNTBlMGExOTM1NDkzZDZlZjhmNmE5M2JkNDEwMzY3ZmNiNTY2YzAyZjdkZGVlYjg3OGJkN2NiODYifQ"
+        },
+        {
+          "resource": "repo://src/types.ts#L99-L116",
+          "version": "repo-lines-v1:sha256:f29399ed0dad145fffc0cfdb13ddddab7e395486f17b04006bf4b64d130bf6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZGZkMjY4NTg0N2ZjYmRlZjE5NTk4Mzk2YzI3NGVmMGIwMzU4MmRmNGQxZmI5YjNiODI4ODhjMDE0MjhiODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWEzYzNkYjEwM2EwYmUyMzNiMzY2ZDE1ZWJkNDBhYThmZTdhMmQwNmJiMjYyODgzZDExNDA0YThlZjUzM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5OWM5NTg3YjY1MjljYTJhOTViOTJkZWM0NDkwOTgwNWE5MzA0MGE3ZDczN2ZiZjBhMWVlYzk4OGI3NTNjOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmJmNDgwMjU1M2ZmYmU2ZTNjZDlhOTgxYTdkY2Y0MjM2ODE1NzZlNTNlNzY1MDBjMTgxN2U4MmZlZDMzMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98cf7ef056f04185a5f857a48b2e05b9",
+      "statement": "The feed row lookup is a storage method and not an agent tool, so the agent cannot read a feed row by id; the returned body is the stored JSON string, unmodified.",
+      "evidence": [
+        {
+          "resource": "repo://src/types.ts#L99-L116",
+          "version": "repo-lines-v1:sha256:f29399ed0dad145fffc0cfdb13ddddab7e395486f17b04006bf4b64d130bf6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZGZkMjY4NTg0N2ZjYmRlZjE5NTk4Mzk2YzI3NGVmMGIwMzU4MmRmNGQxZmI5YjNiODI4ODhjMDE0MjhiODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWEzYzNkYjEwM2EwYmUyMzNiMzY2ZDE1ZWJkNDBhYThmZTdhMmQwNmJiMjYyODgzZDExNDA0YThlZjUzM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5OWM5NTg3YjY1MjljYTJhOTViOTJkZWM0NDkwOTgwNWE5MzA0MGE3ZDczN2ZiZjBhMWVlYzk4OGI3NTNjOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmJmNDgwMjU1M2ZmYmU2ZTNjZDlhOTgxYTdkY2Y0MjM2ODE1NzZlNTNlNzY1MDBjMTgxN2U4MmZlZDMzMGUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-25T22:05:05.924Z"
+  }
+}
